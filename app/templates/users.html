@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>User Management</h2>
+
+<form method="post" action="/users/add">
+  <input name="username" placeholder="Username">
+  <button>Add</button>
+</form>
+
+<ul>
+{% for user in users %}
+  <li>
+    {{ user.username }}
+    <form method="post" action="/users/edit/{{ user.id }}" style="display:inline">
+      <input name="username" placeholder="New name">
+      <button>Edit</button>
+    </form>
+    <a href="/users/delete/{{ user.id }}">Delete</a>
+  </li>
+{% endfor %}
+</ul>
+{% endblock %}
